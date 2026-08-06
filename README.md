@@ -67,4 +67,4 @@ src/
 
 ## License
 
-Personal project — no license specified yet.
+Personal project — MIT
