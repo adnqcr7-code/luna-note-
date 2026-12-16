@@ -23,7 +23,7 @@ export function TopBar() {
 
   return (
     <div
-      className="h-12 flex items-center gap-3 px-4 border-b flex-shrink-0"
+      className="h-14 flex items-center gap-3 px-4 border-b flex-shrink-0"
       style={{ borderColor: 'var(--luna-border)', background: 'var(--luna-bg-panel)' }}
     >
       <button
@@ -51,16 +51,16 @@ export function TopBar() {
       <div className="flex-1" />
 
       <div
-        className="flex items-center rounded-lg overflow-hidden"
+        className="flex items-center rounded-full overflow-hidden p-1 gap-1"
         style={{ border: '1px solid var(--luna-border)' }}
       >
         {VIEW_OPTIONS.map(({ mode, label, icon: Icon }) => (
           <button
             key={mode}
             onClick={() => setViewMode(mode)}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition-all active:scale-95"
             style={{
-              background: viewMode === mode ? 'var(--luna-accent)' : 'transparent',
+              background: viewMode === mode ? 'linear-gradient(120deg, var(--luna-accent), var(--luna-coral))' : 'transparent',
               color: viewMode === mode ? '#ffffff' : 'var(--luna-text-muted)',
             }}
           >
@@ -71,7 +71,7 @@ export function TopBar() {
       </div>
 
       {note && (
-        <div className="flex items-center gap-1">
+        <div className="hidden sm:flex items-center gap-1">
           <button
             onClick={() => updateNote(note.id, { pinned: !note.pinned })}
             className="p-1.5 rounded-md transition-colors"
@@ -109,7 +109,7 @@ export function TopBar() {
       </button>
 
       <button
-        className="p-1.5 rounded-md transition-colors"
+        className="hidden sm:block p-1.5 rounded-md transition-colors"
         style={{ color: 'var(--luna-text-muted)' }}
       >
         <PanelRight size={16} />

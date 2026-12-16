@@ -37,9 +37,9 @@ export async function seedIfEmpty() {
       title: 'Welcome to Luna',
       content:
         '<h1>Welcome to Luna</h1>' +
-        '<p>Luna is your quiet place to think — notes, links, and mind maps in one beautiful space.</p>' +
+        '<p>Hey, welcome in! Luna is your cozy little notebook — write notes, link them together, doodle, and watch your ideas turn into a mind map.</p>' +
         '<p>Start by exploring the <a data-type="wiki-link" data-note-id="' + mindMapsId + '">Mind Maps</a> view, or read the <a data-type="wiki-link" data-note-id="' + gettingStartedId + '">Getting Started</a> guide.</p>' +
-        '<p>Try hovering over nodes in the graph to add images, files, or child notes. Use the pen tool to sketch ideas directly on the canvas.</p>',
+        '<p>Fun stuff to try: hover over a node in the graph to add pictures, files, or child notes, and grab the pen tool to sketch right on the canvas. Everything saves in your browser automatically.</p>',
       contentText: 'Welcome to Luna. Luna is your quiet place to think. Start by exploring the Mind Maps view or read the Getting Started guide.',
       folderId: null,
       tags: ['guide'],

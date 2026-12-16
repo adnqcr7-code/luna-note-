@@ -97,30 +97,30 @@ function EmptyVaultState() {
   return (
     <div className="h-full flex flex-col items-center justify-center px-6 text-center" style={{ background: 'var(--luna-bg-base)' }}>
       <div
-        className="w-16 h-16 rounded-full flex items-center justify-center mb-5"
+        className="luna-float w-20 h-20 rounded-[1.6rem] flex items-center justify-center mb-5"
         style={{
-          background: 'linear-gradient(135deg, var(--luna-accent), var(--luna-accent-light))',
-          boxShadow: '0 8px 30px rgba(99,102,241,0.3)',
+          background: 'linear-gradient(135deg, var(--luna-amber), var(--luna-coral))',
+          boxShadow: '0 10px 34px rgba(255,143,163,0.4)',
         }}
       >
-        <Moon size={26} style={{ color: '#ffffff' }} />
+        <Moon size={28} style={{ color: '#2d2440' }} fill="#2d2440" />
       </div>
-      <h2 className="text-2xl font-medium mb-2" style={{ color: 'var(--luna-text)' }}>
-        A quiet place to think
+      <h2 className="text-3xl font-black mb-2" style={{ color: 'var(--luna-text)' }}>
+        A cozy place to think
       </h2>
       <p className="text-sm mb-6 max-w-xs" style={{ color: 'var(--luna-text-muted)' }}>
-        Your vault is empty. Create your first note to begin building your web of ideas.
+        Your notebook is feeling empty. Make your first note and start connecting your ideas!
       </p>
       <button
         onClick={async () => {
           const n = await createNote({ title: '', content: '<p></p>' });
           setActiveNoteId(n.id);
         }}
-        className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium"
-        style={{ background: 'var(--luna-accent)', color: '#ffffff' }}
+        className="flex items-center gap-2 px-5 py-3 rounded-full text-sm font-extrabold shadow-lg transition-all hover:-translate-y-0.5 active:scale-95"
+        style={{ background: 'linear-gradient(120deg, var(--luna-accent), var(--luna-coral))', color: '#ffffff' }}
       >
         <Plus size={15} />
-        Create a note
+        Make my first note
       </button>
     </div>
   );
