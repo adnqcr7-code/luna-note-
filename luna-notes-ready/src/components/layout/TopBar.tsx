@@ -36,7 +36,7 @@ export function TopBar() {
         <PanelLeft size={16} />
       </button>
 
-      <div className="flex items-center gap-1.5 text-sm truncate" style={{ color: 'var(--luna-text-muted)' }}>
+      <div className="hidden sm:flex items-center gap-1.5 text-sm truncate" style={{ color: 'var(--luna-text-muted)' }}>
         <span>Vault</span>
         {note && (
           <>
@@ -58,7 +58,7 @@ export function TopBar() {
           <button
             key={mode}
             onClick={() => setViewMode(mode)}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors"
             style={{
               background: viewMode === mode ? 'var(--luna-accent)' : 'transparent',
               color: viewMode === mode ? '#ffffff' : 'var(--luna-text-muted)',

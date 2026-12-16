@@ -16,11 +16,22 @@ export function AppShell() {
   const setActiveNoteId = useAppStore((s) => s.setActiveNoteId);
   const viewMode = useAppStore((s) => s.viewMode);
   const leftOpen = useAppStore((s) => s.leftSidebarOpen);
+  const setLeftOpen = useAppStore((s) => s.setLeftSidebarOpen);
   const theme = useAppStore((s) => s.theme);
   const note = useNote(activeNoteId);
   const notes = useAllNotes();
 
   useEffect(() => { seedIfEmpty(); }, []);
+
+  // On phones the sidebar is a drawer: start closed so the editor gets the screen.
+  useEffect(() => {
+    if (window.innerWidth < 768) setLeftOpen(false);
+  }, [setLeftOpen]);
+
+  // Picking a note on a phone closes the drawer again.
+  useEffect(() => {
+    if (activeNoteId && window.innerWidth < 768) setLeftOpen(false);
+  }, [activeNoteId, setLeftOpen]);
 
   useEffect(() => {
     if (!activeNoteId && notes && notes.length > 0) {
@@ -46,11 +57,18 @@ export function AppShell() {
   return (
     <div style={{ background: 'var(--luna-bg-base)' }}>
       <div className="flex h-screen w-full overflow-hidden">
-        {/* Only show sidebar in editor mode */}
+        {/* Only show sidebar in editor mode. Drawer overlay on phones, column on desktop. */}
         {!isMindMapMode && leftOpen && (
-          <div className="w-[260px] flex-shrink-0">
-            <Sidebar />
-          </div>
+          <>
+            <div
+              className="fixed inset-0 z-30 bg-black/60 md:hidden"
+              onClick={() => setLeftOpen(false)}
+              aria-hidden="true"
+            />
+            <div className="fixed inset-y-0 left-0 z-40 w-[280px] max-w-[85vw] flex-shrink-0 shadow-2xl md:static md:w-[260px] md:shadow-none">
+              <Sidebar />
+            </div>
+          </>
         )}
 
         <div className="flex-1 flex flex-col min-w-0">

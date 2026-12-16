@@ -14,6 +14,7 @@ interface AppState {
 
   leftSidebarOpen: boolean;
   toggleLeftSidebar: () => void;
+  setLeftSidebarOpen: (open: boolean) => void;
 
   rightPanelOpen: boolean;
   toggleRightPanel: () => void;
@@ -40,6 +41,7 @@ export const useAppStore = create<AppState>((set) => ({
 
   leftSidebarOpen: true,
   toggleLeftSidebar: () => set((s) => ({ leftSidebarOpen: !s.leftSidebarOpen })),
+  setLeftSidebarOpen: (open) => set({ leftSidebarOpen: open }),
 
   rightPanelOpen: true,
   toggleRightPanel: () => set((s) => ({ rightPanelOpen: !s.rightPanelOpen })),
