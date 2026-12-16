@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -50,36 +50,38 @@
    ============================================ */
 
 :root {
-  --radius: 1rem;
-  color-scheme: dark;
+  --radius: 0.9rem;
+  color-scheme: light;
 
   /* Luna semantic tokens */
-  --luna-bg-base: #171221;
-  --luna-bg-panel: #201831;
-  --luna-bg-elevated: #2b2144;
-  --luna-bg-surface: #382b57;
-  --luna-border: #413365;
-  --luna-border-subtle: #32264f;
-  --luna-accent: #7c6cf0;
-  --luna-accent-light: #b3a6ff;
-  --luna-accent-glow: #ffd166;
-  --luna-accent-bg: rgba(124, 108, 240, 0.18);
-  --luna-text: #f8f4ff;
-  --luna-text-secondary: #cdc3e6;
-  --luna-text-muted: #9a8fc0;
-  --luna-node-bg: #261c40;
-  --luna-node-border: #413365;
-  --luna-canvas-bg: #171221;
-  --luna-canvas-dot: #3a2c5c;
-  --luna-edge: #6b5a9e;
-  --luna-toolbar-bg: #261c40;
-  --luna-toolbar-border: #413365;
-  --luna-shadow: rgba(0, 0, 0, 0.5);
-  --luna-code-bg: #2b2144;
-  --luna-scrollbar: #4a3a75;
-  --luna-amber: #ffd166;
-  --luna-coral: #ff8fa3;
-  --luna-mint: #7be0c3;
+  --luna-bg-base: #f3f3f6;
+  --luna-bg-panel: #ffffff;
+  --luna-bg-elevated: #f4f4f7;
+  --luna-bg-surface: #ebebf0;
+  --luna-border: #e6e6ec;
+  --luna-border-subtle: #eeeef3;
+  --luna-accent: #5a5ae0;
+  --luna-accent-light: #5a5ae0;
+  --luna-accent-glow: #ffb020;
+  --luna-accent-bg: #eeeaff;
+  --luna-text: #17171c;
+  --luna-text-secondary: #43434c;
+  --luna-text-muted: #9a9aa5;
+  --luna-node-bg: #ffffff;
+  --luna-node-border: #e6e6ec;
+  --luna-canvas-bg: #f3f3f6;
+  --luna-canvas-dot: #dcdce4;
+  --luna-edge: #c6c6d2;
+  --luna-toolbar-bg: #ffffff;
+  --luna-toolbar-border: #e6e6ec;
+  --luna-shadow: rgba(20,20,40,0.08);
+  --luna-code-bg: #f4f4f7;
+  --luna-scrollbar: #d4d4dc;
+  --luna-amber: #f5a623;
+  --luna-coral: #ff6b81;
+  --luna-mint: #22b573;
+  --luna-ink: #141419;
+  --luna-on-ink: #ffffff;
 
   /* shadcn compatibility */
   --background: oklch(0.145 0 0);
@@ -115,35 +117,37 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-/* Light theme override */
-.luna-light {
-  color-scheme: light;
-  --luna-bg-base: #fff6e8;
-  --luna-bg-panel: #fffdf7;
-  --luna-bg-elevated: #ffefd2;
-  --luna-bg-surface: #ffe3b3;
-  --luna-border: #f0d9ae;
-  --luna-border-subtle: #f7e7c8;
-  --luna-accent: #7c6cf0;
-  --luna-accent-light: #6a58e8;
-  --luna-accent-glow: #f5a623;
-  --luna-accent-bg: rgba(124, 108, 240, 0.12);
-  --luna-text: #2d2440;
-  --luna-text-secondary: #55496e;
-  --luna-text-muted: #8a7ba8;
-  --luna-node-bg: #ffffff;
-  --luna-node-border: transparent;
-  --luna-canvas-bg: #fff6e8;
-  --luna-canvas-dot: #f0d9ae;
-  --luna-edge: #d4d4dc;
-  --luna-toolbar-bg: #ffffff;
-  --luna-toolbar-border: #f0d9ae;
-  --luna-shadow: rgba(0, 0, 0, 0.1);
-  --luna-code-bg: #ffefd2;
-  --luna-scrollbar: #e3c88f;
-  --luna-amber: #f5a623;
-  --luna-coral: #f06a85;
-  --luna-mint: #1fae8a;
+/* Dark theme override */
+.luna-dark {
+  color-scheme: dark;
+  --luna-bg-base: #0f0f13;
+  --luna-bg-panel: #17171e;
+  --luna-bg-elevated: #20202a;
+  --luna-bg-surface: #282836;
+  --luna-border: #2c2c3a;
+  --luna-border-subtle: #24242f;
+  --luna-accent: #8b8bf5;
+  --luna-accent-light: #a8a8ff;
+  --luna-accent-glow: #ffb020;
+  --luna-accent-bg: rgba(139,139,245,0.14);
+  --luna-text: #f4f4f7;
+  --luna-text-secondary: #c8c8d3;
+  --luna-text-muted: #8e8e9c;
+  --luna-node-bg: #1d1d27;
+  --luna-node-border: #2c2c3a;
+  --luna-canvas-bg: #0f0f13;
+  --luna-canvas-dot: #2c2c3a;
+  --luna-edge: #4c4c60;
+  --luna-toolbar-bg: #1d1d27;
+  --luna-toolbar-border: #2c2c3a;
+  --luna-shadow: rgba(0,0,0,0.45);
+  --luna-code-bg: #20202a;
+  --luna-scrollbar: #36364a;
+  --luna-amber: #ffb020;
+  --luna-coral: #ff8fa3;
+  --luna-mint: #4ade80;
+  --luna-ink: #f4f4f7;
+  --luna-on-ink: #141419;
 
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -192,29 +196,16 @@
 
 html, body {
   height: 100%;
-  font-family: 'Nunito', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 ::selection {
-  background: var(--luna-amber);
-  color: #2d2440;
+  background: #d9d4ff;
+  color: #17171c;
 }
 
-/* Friendly motion + starfield */
-@keyframes luna-twinkle { 0%,100% { opacity: .25; transform: scale(.8);} 50% { opacity: 1; transform: scale(1.15);} }
-@keyframes luna-float { 0%,100% { transform: translateY(0) rotate(-4deg);} 50% { transform: translateY(-4px) rotate(4deg);} }
-@keyframes luna-pop { from { opacity: 0; transform: translateY(8px) scale(.99);} to { opacity: 1; transform: none;} }
-.luna-twinkle { animation: luna-twinkle 2.4s ease-in-out infinite; }
-.luna-float { animation: luna-float 4s ease-in-out infinite; }
-.luna-pop { animation: luna-pop .45s cubic-bezier(.22,1.4,.36,1) both; }
-.luna-stars {
-  background-image:
-    radial-gradient(2px 2px at 18% 22%, var(--luna-amber) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 82% 14%, var(--luna-coral) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 64% 38%, var(--luna-mint) 50%, transparent 51%),
-    radial-gradient(2px 2px at 34% 64%, var(--luna-accent-light) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 90% 72%, var(--luna-amber) 50%, transparent 51%);
-}
+@keyframes luna-pop { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+.luna-pop { animation: luna-pop .35s ease-out both; }
 button { font-family: inherit; }
 
 ::-webkit-scrollbar {
@@ -237,15 +228,14 @@ button { font-family: inherit; }
    ============================================ */
 
 .luna-editor {
-  font-family: 'Nunito', 'Inter', system-ui, sans-serif;
-  font-size: 1.05rem;
-  line-height: 1.8;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
   color: var(--luna-text-secondary);
 }
 .luna-editor h1 {
   font-size: 1.875rem;
-  font-family: 'Nunito', sans-serif;
-  font-weight: 900;
+  font-weight: 650;
   letter-spacing: -0.01em;
   margin: 0.6em 0 0.3em;
   color: var(--luna-text);
@@ -282,9 +272,8 @@ button { font-family: inherit; }
   gap: 0.5em;
 }
 .luna-editor blockquote {
-  border-left: 4px solid var(--luna-amber);
-  background: var(--luna-accent-bg);
-  border-radius: 0 14px 14px 0;
+  border-left: 3px solid var(--luna-text);
+  border-radius: 0;
   padding-top: .4em;
   padding-bottom: .4em;
   padding-left: 1em;

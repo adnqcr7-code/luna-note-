@@ -11,9 +11,6 @@ import {
   ChevronRight,
   Moon,
   CalendarDays,
-  FileText,
-  Sparkles,
-  Heart,
 } from 'lucide-react';
 import { useAllNotes, createNote, getOrCreateDailyNote } from '@/hooks/useNotes';
 import { useAppStore } from '@/hooks/useAppStore';
@@ -84,27 +81,21 @@ export function Sidebar() {
 
   return (
     <div
-      className="w-full h-full flex flex-col border-r"
-      style={{ background: 'var(--luna-bg-panel)', borderColor: 'var(--luna-border)' }}
+      className="w-full h-full flex flex-col rounded-3xl overflow-hidden"
+      style={{ background: 'var(--luna-bg-panel)', boxShadow: '0 12px 40px var(--luna-shadow)' }}
     >
-      <div className="px-4 pt-5 pb-3 luna-stars">
-        <div className="flex items-center gap-3 mb-5 px-1">
-          <span className="luna-float flex items-center justify-center w-11 h-11 rounded-2xl shadow-lg" style={{ background: 'linear-gradient(135deg, var(--luna-amber), var(--luna-coral))' }}>
-            <Moon size={22} style={{ color: '#2d2440' }} fill="#2d2440" />
+      <div className="px-5 pt-6 pb-3">
+        <div className="flex items-center gap-2.5 mb-6 px-0.5">
+          <span className="flex items-center justify-center w-9 h-9 rounded-full" style={{ background: 'var(--luna-ink)' }}>
+            <Moon size={17} style={{ color: 'var(--luna-on-ink)' }} fill="var(--luna-on-ink)" />
           </span>
-          <span>
-            <span className="flex items-center gap-1.5 text-2xl font-black leading-none" style={{ color: 'var(--luna-text)' }}>
-              Luna
-              <Sparkles size={15} className="luna-twinkle" style={{ color: 'var(--luna-amber)' }} />
-            </span>
-            <span className="text-xs font-semibold" style={{ color: 'var(--luna-text-muted)' }}>your cozy notebook</span>
-          </span>
+          <span className="text-[15px] font-semibold tracking-[0.18em]" style={{ color: 'var(--luna-text)' }}>LUNA</span>
         </div>
 
         <button
           onClick={() => setCommandPaletteOpen(true)}
-          className="w-full flex items-center gap-2 px-4 py-2.5 rounded-full border text-sm font-semibold mb-2.5 transition-all hover:scale-[1.01]"
-          style={{ borderColor: 'var(--luna-border)', color: 'var(--luna-text-muted)', background: 'var(--luna-bg-base)' }}
+          className="w-full flex items-center gap-2 px-4 py-2.5 rounded-full text-sm mb-2.5 transition-colors"
+          style={{ color: 'var(--luna-text-muted)', background: 'var(--luna-bg-elevated)' }}
         >
           <Search size={14} />
           <span className="flex-1 text-left">Search</span>
@@ -115,16 +106,16 @@ export function Sidebar() {
 
         <button
           onClick={handleNewNote}
-          className="w-full flex items-center justify-center gap-2 px-3 py-3 rounded-2xl text-sm font-extrabold mb-1.5 shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.97]"
-          style={{ background: 'linear-gradient(120deg, var(--luna-accent), var(--luna-coral))', color: '#ffffff' }}
+          className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-full text-sm font-semibold mb-1.5 transition-all hover:opacity-85 active:scale-[0.98]"
+          style={{ background: 'var(--luna-ink)', color: 'var(--luna-on-ink)' }}
         >
-          <Plus size={16} strokeWidth={3} />
+          <Plus size={15} />
           New note
         </button>
 
         <button
           onClick={handleTodaysNote}
-          className="w-full flex items-center gap-2 px-3 py-2.5 rounded-2xl text-sm font-bold transition-all hover:translate-x-0.5"
+          className="w-full flex items-center gap-2 px-3 py-2.5 rounded-full text-sm font-medium transition-colors"
           style={{ color: 'var(--luna-text-muted)' }}
           onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--luna-accent-bg)')}
           onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
@@ -154,13 +145,13 @@ export function Sidebar() {
             {openSections.tags && (
               <div className="mt-1 flex flex-wrap gap-1.5 px-2">
                 {allTags.map((tag, i) => {
-                  const colors = ['var(--luna-amber)', 'var(--luna-coral)', 'var(--luna-mint)', 'var(--luna-accent-light)'];
-                  const c = colors[i % colors.length];
+                  const pastels = ['#ffe9b8', '#ffd9e0', '#cdeedd', '#dbe7ff', '#e6dfff'];
+                  const c = pastels[i % pastels.length];
                   return (
                     <span
                       key={tag}
-                      className="text-xs font-extrabold px-2.5 py-1 rounded-full transition-transform hover:scale-105 hover:-rotate-2 cursor-default"
-                      style={{ background: 'var(--luna-bg-elevated)', color: c, border: `1.5px solid ${c}` }}
+                      className="text-xs font-medium px-2.5 py-1 rounded-full cursor-default"
+                      style={{ background: c, color: '#2a2a33' }}
                     >
                       #{tag}
                     </span>
@@ -180,7 +171,7 @@ export function Sidebar() {
               ))}
               {recent.length === 0 && (
                 <p className="px-3 py-2 text-xs" style={{ color: 'var(--luna-text-muted)' }}>
-                  No notes yet — make your first one above!
+                  No notes yet
                 </p>
               )}
             </div>
@@ -188,28 +179,32 @@ export function Sidebar() {
         </div>
       </div>
 
-      <div className="px-4 py-3 flex items-center gap-1.5 text-[11px] font-bold" style={{ color: 'var(--luna-text-muted)' }}>
-        <Heart size={12} style={{ color: 'var(--luna-coral)' }} fill="var(--luna-coral)" />
-        Saved in your browser, just for you
+      <div className="px-5 py-4 text-[11px]" style={{ color: 'var(--luna-text-muted)' }}>
+        Saved locally in your browser
       </div>
     </div>
   );
 }
 
+const NOTE_PASTELS = ['#dbe7ff', '#ffd9e0', '#fff0c2', '#cdeedd', '#e6dfff'];
+const NOTE_DOTS = ['#5b8def', '#ff6b81', '#f5a623', '#22b573', '#8b7cf0'];
+
 function NoteRow({ title, active, onClick }: { title: string; active: boolean; onClick: () => void }) {
+  const hash = [...(title || 'Untitled')].reduce((a, c) => a + c.charCodeAt(0), 0);
+  const i = hash % NOTE_PASTELS.length;
   return (
     <button
       onClick={onClick}
-      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left text-sm font-bold transition-all duration-150 hover:translate-x-0.5"
+      className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-2xl text-left text-sm transition-colors duration-150"
       style={{
-        background: active ? 'var(--luna-accent-bg)' : 'transparent',
-        color: active ? 'var(--luna-text)' : 'var(--luna-text-muted)',
-        boxShadow: active ? 'inset 0 0 0 1.5px var(--luna-border)' : 'none',
+        background: active ? NOTE_PASTELS[i] : 'transparent',
+        color: active ? '#1c1c24' : 'var(--luna-text-secondary)',
+        fontWeight: active ? 600 : 500,
       }}
+      onMouseEnter={(e) => { if (!active) e.currentTarget.style.background = 'var(--luna-bg-elevated)'; }}
+      onMouseLeave={(e) => { if (!active) e.currentTarget.style.background = 'transparent'; }}
     >
-      {active
-        ? <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: 'var(--luna-amber)' }} />
-        : <FileText size={13} className="flex-shrink-0" style={{ opacity: 0.7 }} />}
+      <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: NOTE_DOTS[i] }} />
       <span className="truncate">{title || 'Untitled'}</span>
     </button>
   );

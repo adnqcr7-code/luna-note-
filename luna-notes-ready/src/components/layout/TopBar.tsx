@@ -23,8 +23,8 @@ export function TopBar() {
 
   return (
     <div
-      className="h-14 flex items-center gap-3 px-4 border-b flex-shrink-0"
-      style={{ borderColor: 'var(--luna-border)', background: 'var(--luna-bg-panel)' }}
+      className="h-14 flex items-center gap-3 px-4 flex-shrink-0"
+      style={{ background: 'transparent' }}
     >
       <button
         onClick={toggleLeft}
@@ -52,16 +52,16 @@ export function TopBar() {
 
       <div
         className="flex items-center rounded-full overflow-hidden p-1 gap-1"
-        style={{ border: '1px solid var(--luna-border)' }}
+        style={{ background: 'var(--luna-bg-elevated)' }}
       >
         {VIEW_OPTIONS.map(({ mode, label, icon: Icon }) => (
           <button
             key={mode}
             onClick={() => setViewMode(mode)}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition-all active:scale-95"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors"
             style={{
-              background: viewMode === mode ? 'linear-gradient(120deg, var(--luna-accent), var(--luna-coral))' : 'transparent',
-              color: viewMode === mode ? '#ffffff' : 'var(--luna-text-muted)',
+              background: viewMode === mode ? 'var(--luna-ink)' : 'transparent',
+              color: viewMode === mode ? 'var(--luna-on-ink)' : 'var(--luna-text-muted)',
             }}
           >
             <Icon size={13} />

@@ -45,7 +45,9 @@ export function AppShell() {
       const root = document.documentElement;
       if (theme === 'light') {
         root.classList.add('luna-light');
+        root.classList.remove('luna-dark');
       } else {
+        root.classList.add('luna-dark');
         root.classList.remove('luna-light');
       }
     }
@@ -56,7 +58,7 @@ export function AppShell() {
 
   return (
     <div style={{ background: 'var(--luna-bg-base)' }}>
-      <div className="flex h-screen w-full overflow-hidden">
+      <div className="flex h-screen w-full overflow-hidden gap-3 p-3">
         {/* Only show sidebar in editor mode. Drawer overlay on phones, column on desktop. */}
         {!isMindMapMode && leftOpen && (
           <>
@@ -65,13 +67,13 @@ export function AppShell() {
               onClick={() => setLeftOpen(false)}
               aria-hidden="true"
             />
-            <div className="fixed inset-y-0 left-0 z-40 w-[280px] max-w-[85vw] flex-shrink-0 shadow-2xl md:static md:w-[260px] md:shadow-none">
+            <div className="fixed inset-y-3 left-3 z-40 w-[280px] max-w-[85vw] flex-shrink-0 md:static md:w-[264px]">
               <Sidebar />
             </div>
           </>
         )}
 
-        <div className="flex-1 flex flex-col min-w-0">
+        <div className="flex-1 flex flex-col min-w-0 rounded-3xl overflow-hidden" style={{ background: 'var(--luna-bg-panel)', boxShadow: '0 12px 40px var(--luna-shadow)' }}>
           {!isMindMapMode && <TopBar />}
 
           <div className="flex-1 min-h-0">
@@ -97,19 +99,18 @@ function EmptyVaultState() {
   return (
     <div className="h-full flex flex-col items-center justify-center px-6 text-center" style={{ background: 'var(--luna-bg-base)' }}>
       <div
-        className="luna-float w-20 h-20 rounded-[1.6rem] flex items-center justify-center mb-5"
+        className="w-16 h-16 rounded-full flex items-center justify-center mb-5"
         style={{
-          background: 'linear-gradient(135deg, var(--luna-amber), var(--luna-coral))',
-          boxShadow: '0 10px 34px rgba(255,143,163,0.4)',
+          background: 'var(--luna-ink)',
         }}
       >
-        <Moon size={28} style={{ color: '#2d2440' }} fill="#2d2440" />
+        <Moon size={26} style={{ color: 'var(--luna-on-ink)' }} fill="var(--luna-on-ink)" />
       </div>
-      <h2 className="text-3xl font-black mb-2" style={{ color: 'var(--luna-text)' }}>
-        A cozy place to think
+      <h2 className="text-2xl font-semibold tracking-tight mb-2" style={{ color: 'var(--luna-text)' }}>
+        No notes yet
       </h2>
       <p className="text-sm mb-6 max-w-xs" style={{ color: 'var(--luna-text-muted)' }}>
-        Your notebook is feeling empty. Make your first note and start connecting your ideas!
+        Create your first note to get started.
       </p>
       <button
         onClick={async () => {
@@ -117,10 +118,10 @@ function EmptyVaultState() {
           setActiveNoteId(n.id);
         }}
         className="flex items-center gap-2 px-5 py-3 rounded-full text-sm font-extrabold shadow-lg transition-all hover:-translate-y-0.5 active:scale-95"
-        style={{ background: 'linear-gradient(120deg, var(--luna-accent), var(--luna-coral))', color: '#ffffff' }}
+        style={{ background: 'var(--luna-ink)', color: 'var(--luna-on-ink)' }}
       >
         <Plus size={15} />
-        Make my first note
+        New note
       </button>
     </div>
   );

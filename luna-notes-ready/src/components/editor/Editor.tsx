@@ -22,7 +22,7 @@ export function NoteEditor({ note }: { note: Note }) {
     extensions: [
       StarterKit.configure({ heading: { levels: [1, 2, 3] } }),
       Image.configure({ inline: false }),
-      Placeholder.configure({ placeholder: 'Start writing something lovely...' }),
+      Placeholder.configure({ placeholder: 'Start writing...' }),
       TaskList,
       TaskItem.configure({ nested: true }),
     ],
@@ -65,7 +65,7 @@ export function NoteEditor({ note }: { note: Note }) {
   }, [note.id]);
 
   return (
-    <div className="h-full flex flex-col luna-pop" style={{ background: 'var(--luna-bg-panel)', backgroundImage: 'radial-gradient(var(--luna-border-subtle) 1px, transparent 1.2px)', backgroundSize: '24px 24px' }}>
+    <div className="h-full flex flex-col luna-pop" style={{ background: 'var(--luna-bg-panel)' }}>
       {/* Title */}
       <div className="px-5 sm:px-8 pt-7 pb-2 w-full max-w-3xl mx-auto">
         {editingTitle ? (
@@ -75,14 +75,14 @@ export function NoteEditor({ note }: { note: Note }) {
             onChange={(e) => setTitleDraft(e.target.value)}
             onBlur={saveTitle}
             onKeyDown={(e) => e.key === 'Enter' && saveTitle()}
-            className="w-full text-3xl sm:text-4xl font-black bg-transparent border-none outline-none"
+            className="w-full text-[32px] font-semibold tracking-tight bg-transparent border-none outline-none"
             style={{ color: 'var(--luna-text)' }}
             autoFocus
           />
         ) : (
           <h1
             onClick={() => { setEditingTitle(true); setTitleDraft(note.title); }}
-            className="text-3xl sm:text-4xl font-black cursor-text leading-tight"
+            className="text-[32px] font-semibold tracking-tight cursor-text leading-tight"
             style={{ color: 'var(--luna-text)' }}
           >
             {note.title || 'Untitled'}
@@ -93,8 +93,8 @@ export function NoteEditor({ note }: { note: Note }) {
       {/* Toolbar */}
       {editor && (
         <div
-          className="flex items-center gap-0.5 mx-5 sm:mx-8 my-2 px-3 py-1.5 rounded-full border flex-shrink-0 flex-nowrap overflow-x-auto w-fit max-w-[calc(100%-2.5rem)] shadow-sm"
-          style={{ borderColor: 'var(--luna-border-subtle)', background: 'var(--luna-bg-elevated)' }}
+          className="flex items-center gap-0.5 mx-5 sm:mx-8 my-2 px-2.5 py-1.5 rounded-full flex-shrink-0 flex-nowrap overflow-x-auto w-fit max-w-[calc(100%-2.5rem)]"
+          style={{ background: 'var(--luna-bg-elevated)' }}
         >
           <ToolbarBtn icon={Bold} onClick={() => editor.chain().focus().toggleBold().run()} active={editor.isActive('bold')} />
           <ToolbarBtn icon={Italic} onClick={() => editor.chain().focus().toggleItalic().run()} active={editor.isActive('italic')} />
@@ -114,7 +114,7 @@ export function NoteEditor({ note }: { note: Note }) {
       )}
 
       {/* Editor content */}
-      <div className="flex-1 overflow-y-auto px-5 sm:px-8 pb-10 pt-3 w-full max-w-3xl mx-auto">
+      <div className="flex-1 overflow-y-auto px-5 sm:px-8 pb-10 pt-3 w-full max-w-3xl mx-auto" style={{ backgroundImage: 'repeating-linear-gradient(transparent, transparent 27px, var(--luna-border-subtle) 28px)', backgroundAttachment: 'local' }}>
         <EditorContent editor={editor} />
       </div>
 
@@ -166,7 +166,7 @@ function ToolbarBtn({ icon: Icon, onClick, active }: { icon: React.ElementType; 
   return (
     <button
       onClick={onClick}
-      className="p-2 rounded-full transition-all hover:scale-110 active:scale-95"
+      className="p-2 rounded-full transition-colors"
       style={{
         color: active ? 'var(--luna-accent-light)' : 'var(--luna-text-muted)',
         background: active ? 'var(--luna-accent-bg)' : 'transparent',

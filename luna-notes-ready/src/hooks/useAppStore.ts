@@ -52,7 +52,7 @@ export const useAppStore = create<AppState>((set) => ({
   graphGlobal: false,
   setGraphGlobal: (global) => set({ graphGlobal: global }),
 
-  theme: 'dark',
+  theme: 'light',
   toggleTheme: () => set((s) => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
 
   canvasTool: 'select',
